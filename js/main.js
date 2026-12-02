@@ -160,6 +160,7 @@
     hospitality: ['Hotels & infrastructure', '#C2741A'],
   };
   const CLIENTS = [
+    { n: 'Chambal River Front', p: 'Kota, Rajasthan', t: 'hospitality', d: 'Recently completed project on the Chambal River Front.', done: true },
     { n: 'Military Station, Shobhaser', p: 'Bikaner · MES', t: 'defence', d: 'SBS and APP torch-on membrane waterproofing across the station buildings.' },
     { n: 'Army Cantonment, Dappar', p: 'Ambala · MES', t: 'defence', d: 'SBS membrane roof waterproofing.' },
     { n: 'Nuclear Fuel Complex', p: 'Rawatbhatta', t: 'defence', d: 'Polyurethane (PU) industrial flooring.' },
@@ -180,7 +181,7 @@
   const clTabs = $('#clTabs'), clList = $('#clList'); let clF = 'all';
   CLIENTS.forEach((c, i) => {
     const li = document.createElement('li'); li.className = 'cl'; li.dataset.t = c.t; li.style.setProperty('--c', TYPES[c.t][1]);
-    li.innerHTML = `<div><b>${c.n}</b><small>${c.p}</small></div><p>${c.d}</p><span class="tag">${TYPES[c.t][0]}</span>`;
+    li.innerHTML = `<div><b>${c.n}${c.done ? ' <em class="new">Recently completed</em>' : ''}</b><small>${c.p}</small></div><p>${c.d}</p><span class="tag">${TYPES[c.t][0]}</span>`;
     clList.appendChild(li);
   });
   Object.entries(TYPES).forEach(([k, v]) => {

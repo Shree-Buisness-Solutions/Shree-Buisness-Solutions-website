@@ -92,7 +92,7 @@ robots.txt, sitemap.xml
 | Clients list | `CLIENTS` array in `js/main.js` |
 | Client sector filters | `TYPES` in `js/main.js` |
 | Flooring layers (epoxy / PU) | `STACKS` in `js/main.js` |
-| Ongoing project (Chambal River Front, Kota) | `index.html`, section `.ongoing` + footer |
+| Featured completed project (Chambal River Front, Kota) | `index.html`, section `.ongoing` + footer |
 | Channel partners | `index.html`, `.partner-list` + footer |
 | Sectors ("Solutions for") | `index.html`, `.sector-grid` |
 | Gallery photos | `index.html`, `.gallery`; image files in `assets/img/` |
