@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/blog.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Shree Building Solutions","url":"https://shreebuildingsolutions.in/","telephone":"+91-9982155510","email":"sales.sbsolutionsjpr@gmail.com","foundingDate":"1995","address":{"@type":"PostalAddress","streetAddress":"727, Pink Shiv Sai Residency, B2, Ashok Chowk, Adarsh Nagar","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"},"areaServed":"India","description":"Industrial epoxy & PU flooring and waterproofing. Authorised distributor & applicator for Dr Fixit (Pidilite) and Asian Paints."}
@@ -33,11 +34,11 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#main" aria-label="Shree Building Solutions, home">
-      <img class="brand-mark" src="/assets/sbs-logo.svg" alt="" width="66" height="44">
-      <span><b>Shree Building Solutions</b><small>Industrial flooring & waterproofing</small></span>
+      <img class="brand-mark" src="/assets/sbs-logo.svg" alt="" width="60" height="44">
+      <span><b>Shree Building Solutions</b><small>Waterproofing · Industrial flooring</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#flooring">Flooring</a><a href="#waterproofing">Waterproofing</a><a href="#work">Our work</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
+      <a href="#flooring">Flooring</a><a href="#waterproofing">Waterproofing</a><a href="#work">Our work</a><a href="#clients">Clients</a><a href="/blog">Blog</a><a href="#contact">Contact</a>
     </nav>
     <a class="call" href="tel:+919982155510">+91 99821 55510</a>
     <a class="wa-pill" href="https://wa.me/919982155510?text=Hi%20Shree%20Building%20Solutions%2C%20I%20need%20help%20with%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -51,7 +52,7 @@
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
-  <a href="#flooring">Flooring</a><a href="#waterproofing">Waterproofing</a><a href="#work">Our work</a><a href="#clients">Clients</a><a href="#contact">Contact</a><a class="mcall" href="tel:+919982155510">Call +91 99821 55510</a>
+  <a href="#flooring">Flooring</a><a href="#waterproofing">Waterproofing</a><a href="#work">Our work</a><a href="#clients">Clients</a><a href="/blog">Blog</a><a href="#contact">Contact</a><a class="mcall" href="tel:+919982155510">Call +91 99821 55510</a>
 </nav>
 
 <main id="main">
@@ -259,6 +260,17 @@
   </div>
 </section>
 
+<!-- ================= FROM THE BLOG (shown once posts exist) ================= -->
+<section class="sec home-blog" id="homeBlog" aria-labelledby="hb-h" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hb-h" class="display rv">Notes from the site.</h2>
+      <div class="rv" style="--d:.1s"><p>Guides, project stories and fixes for floors and leaks, written by the people who lay them.</p><p style="margin-top:14px"><a class="all-link" href="/blog">All articles <span aria-hidden="true">→</span></a></p></div>
+    </div>
+    <div class="post-grid" id="homeBlogGrid"></div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="sec contact" id="contact" aria-labelledby="ct-h">
   <div class="wrap contact-grid">
@@ -297,7 +309,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand brand-foot" href="#main"><span class="brand-chip"><img class="brand-mark" src="/assets/sbs-logo.svg" alt="" width="66" height="44"></span><span><b>Shree Building Solutions</b><small>Industrial flooring & waterproofing</small></span></a>
+        <a class="brand-foot-full" href="#main" aria-label="Shree Building Solutions, home"><img src="/assets/sbs-logo-full.svg" alt="Shree Building Solutions: Waterproofing · Industrial Flooring" width="575" height="483" loading="lazy"></a>
         <p>Part of Shree Building Chemicals, established 1995. Waterproofing and flooring consultancy and execution, with our own trained crews.</p>
         <a class="btn btn-wa foot-wa" href="https://wa.me/919982155510?text=Hi%20Shree%20Building%20Solutions%2C%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp +91 99821 55510</a>
       </div>
@@ -317,6 +329,7 @@
           <li><a href="#waterproofing">Roof & terrace waterproofing</a></li>
           <li><a href="#waterproofing">Basements, tanks & pools</a></li>
           <li><a href="#waterproofing">Structural repair</a></li>
+          <li><a href="/blog">Blog</a></li>
         </ul>
       </div>
       <div>
@@ -348,5 +361,6 @@
 
 <script src="/js/hero.js" defer></script>
 <script src="/js/main.js" defer></script>
+<script src="/js/blog.js" defer></script>
 </body>
 </html>

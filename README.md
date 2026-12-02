@@ -64,15 +64,39 @@ Every `git push` to `main` redeploys automatically.
 
 ---
 
+## Blog
+
+Posts are written in the **admin app** (separate repo, deployed at `admin.shreebuildingsolutions.in`) and stored in Cloudinary.
+This site reads them from the admin's public API:
+
+- `vercel.json` rewrites `/api/blog/*` → `https://admin.shreebuildingsolutions.in/api/public/*`
+- `/blog` → `blog.html`, `/blog/<slug>` → `post.html`
+- The home page shows the 3 latest posts in "Notes from the site". The section stays hidden until the first post is published.
+
+Locally, `npm run dev` forwards `/api/blog/*` to `ADMIN_API_URL` (default `http://localhost:3001`). Run the admin app at the same time:
+
+```bash
+# admin repo
+npm run dev        # http://localhost:3001
+# this repo
+npm run dev        # http://localhost:3000/blog
+```
+
+---
+
 ## Project structure
 
 ```
-index.html            the single-page site
+index.html            home page
+blog.html             /blog: list of articles
+post.html             /blog/<slug>: one article (loaded from the admin API)
 404.html              not-found page
 css/styles.css        all styles (light theme, responsive, scroll animations)
+css/blog.css          blog list, article page, home "Notes from the site" strip
 js/hero.js            hero animation: roof waterproofing + floor laying in the rain
 js/main.js            menu, scroll reveals, flooring layer stack, waterproofing
-                      scroll scene, resin shader, clients filter, WhatsApp form
+                      scene, resin shader, clients filter, WhatsApp form
+js/blog.js            blog list, article page and home strip
 assets/img/           project photos (.webp at 720/1400 px + .jpg fallback)
 assets/favicon.svg
 scripts/dev.mjs       local dev server (Node built-ins only)

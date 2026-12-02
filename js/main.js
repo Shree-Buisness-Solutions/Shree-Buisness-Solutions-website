@@ -29,7 +29,7 @@
 
   /* ---------- header: paint progress + active nav ---------- */
   const top = $('#top'), pf = $('.paintline .fill'), pr = $('.paintline .roller');
-  const navLinks = $$('.nav a');
+  const navLinks = $$('.nav a[href^="#"]');
   const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
   let ticking = false;
   function onScroll() {
