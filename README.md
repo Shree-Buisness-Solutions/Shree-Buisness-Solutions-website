@@ -92,8 +92,9 @@ robots.txt, sitemap.xml
 | Clients list | `CLIENTS` array in `js/main.js` |
 | Client sector filters | `TYPES` in `js/main.js` |
 | Flooring layers (epoxy / PU) | `STACKS` in `js/main.js` |
-| Featured completed project (Chambal River Front, Kota) | `index.html`, section `.ongoing` + footer |
-| Channel partners | `index.html`, `.partner-list` + footer |
+| Channel partners & logos | `index.html`, `.partner-grid` + footer; logos in `assets/img/partner-*.png` |
+| Site logo | `assets/sbs-logo.svg` |
+| Client names in the moving strip | `index.html`, `.marquee` (each name appears twice) |
 | Sectors ("Solutions for") | `index.html`, `.sector-grid` |
 | Gallery photos | `index.html`, `.gallery`; image files in `assets/img/` |
 
@@ -106,5 +107,5 @@ Export it at 1400 px and 720 px wide as `.webp` plus one `.jpg`, put the files i
 ## Contact on the site
 
 - Phone / WhatsApp: **+91 99821 55510**
-- Email: sbchemical@gmail.com
+- Email: sales.sbsolutionsjpr@gmail.com
 - Office: 727, Pink Shiv Sai Residency, B2, Ashok Chowk, Adarsh Nagar, Jaipur
