@@ -2,6 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/render-*.mjs": {
+      "includeFiles": "templates/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/post",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/templates/:path*",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -54,8 +81,16 @@
       "destination": "https://admin.shreebuildingsolutions.in/api/public/:path*"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/render-blog"
+    },
+    {
       "source": "/blog/:slug",
-      "destination": "/post"
+      "destination": "/api/render-post?slug=:slug"
     }
   ]
 }

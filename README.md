@@ -70,7 +70,8 @@ Posts are written in the **admin app** (separate repo, deployed at `admin.shreeb
 This site reads them from the admin's public API:
 
 - `vercel.json` rewrites `/api/blog/*` → `https://admin.shreebuildingsolutions.in/api/public/*`
-- `/blog` → `blog.html`, `/blog/<slug>` → `post.html`
+- `/blog` and `/blog/<slug>` are filled in on the server by `api/render-blog.mjs` and `api/render-post.mjs`, using `templates/*.html`. Each article gets its own title, description, canonical and schema.
+- `/sitemap.xml` is built by `api/sitemap.mjs` from the published posts, so new articles appear in it automatically. Don't add a static `sitemap.xml`: it would override this one.
 - The home page shows the 3 latest posts in "Notes from the site". The section stays hidden until the first post is published.
 
 Locally, `npm run dev` forwards `/api/blog/*` to `ADMIN_API_URL` (default `http://localhost:3001`). Run the admin app at the same time:
@@ -84,25 +85,37 @@ npm run dev        # http://localhost:3000/blog
 
 ---
 
+## Analytics
+
+The Google tag (`GTM-5QPCRX95`) is in the `<head>` of `index.html`, `404.html` and both files in `templates/`. Keep exactly one per page.
+`js/track.js` sends these events: `whatsapp_click`, `phone_click`, `email_click`, `directions_click`, `enquiry_form_submit` (with service and city). Never send names, phone numbers or message text.
+
+---
+
 ## Project structure
 
 ```
 index.html            home page
-blog.html             /blog: list of articles
-post.html             /blog/<slug>: one article (loaded from the admin API)
+templates/blog.html   /blog: list of articles
+templates/post.html   /blog/<slug>: one article
+api/                  Vercel functions: blog list, article page, sitemap
+lib/blog-server.mjs   blog API access, article meta tags and schema
 404.html              not-found page
 css/styles.css        all styles (light theme, responsive, scroll animations)
 css/blog.css          blog list, article page, home "Notes from the site" strip
 js/hero.js            hero animation: roof waterproofing + floor laying in the rain
 js/main.js            menu, scroll reveals, flooring layer stack, waterproofing
                       scene, resin shader, clients filter, WhatsApp form
-js/blog.js            blog list, article page and home strip
+js/blog.js            blog interactions and home strip
+js/blog-render.mjs    blog markup shared by browser and server
+js/track.js           sends lead clicks to Google Analytics
 assets/img/           project photos (.webp at 720/1400 px + .jpg fallback)
 assets/favicon.svg
 scripts/dev.mjs       local dev server (Node built-ins only)
 package.json          npm run dev
 vercel.json           Vercel config
-robots.txt, sitemap.xml
+robots.txt            crawler rules and sitemap link
+llms.txt              business summary for AI assistants
 ```
 
 ---

@@ -1,6 +1,6 @@
 // Zero-dependency local dev server for the static site.
 //   npm run dev  → http://localhost:3000
-// Mirrors vercel.json: clean URLs, /blog/<slug> → post.html,
+// Mirrors vercel.json: clean URLs, redirects, /blog, /blog/<slug> and /sitemap.xml → api/*.mjs,
 // and /api/blog/* is proxied to the admin app's public API (ADMIN_API_URL, default http://localhost:3001).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -20,6 +20,9 @@ for (const f of ['.env.local', '.env', 'env.local.txt']) { // first value wins
 }
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN = (process.env.ADMIN_API_URL || 'http://localhost:3001').replace(/\/+$/, '');
+process.env.ADMIN_API_URL = ADMIN; // the api/*.mjs handlers read this
+process.chdir(ROOT);
+const PAGES = { '/blog': 'render-blog', '/sitemap.xml': 'sitemap' };
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
@@ -28,8 +31,7 @@ const TYPES = {
 };
 
 async function resolveFile(urlPath) {
-  let p = decodeURIComponent(urlPath.split('?')[0]);
-  if (/^\/blog\/[^/]+\/?$/.test(p)) p = '/post.html'; // article pages
+  const p = decodeURIComponent(urlPath.split('?')[0]);
   const clean = normalize(p).replace(/^([/\\])+/, '');
   let file = join(ROOT, clean);
   if (!file.startsWith(ROOT)) return null;
@@ -57,6 +59,14 @@ async function proxyBlog(req, res) {
 
 createServer(async (req, res) => {
   if (req.url.startsWith('/api/blog/')) return proxyBlog(req, res);
+  const path = req.url.split('?')[0];
+  if (/^\/(post(\.html)?|blog\.html|templates\/.*)$/.test(path)) { res.writeHead(308, { Location: '/blog' }); return res.end(); }
+  const slug = path.match(/^\/blog\/([^/]+)$/)?.[1];
+  const fn = slug ? 'render-post' : PAGES[path];
+  if (fn) {
+    try { req.query = { slug }; return await (await import(`../api/${fn}.mjs`)).default(req, res); }
+    catch (e) { console.error(e); res.writeHead(500); return res.end('Server error: ' + e.message); }
+  }
   const file = await resolveFile(req.url || '/');
   if (!file) {
     const body = await readFile(join(ROOT, '404.html')).catch(() => 'Not found');
