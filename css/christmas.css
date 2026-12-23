@@ -1,0 +1,14 @@
+/* Christmas theme: Santa cap on the header logo + falling snow and stars.
+   To switch it off, remove the christmas.css and christmas.js lines from
+   index.html, blog.html and post.html. */
+.top .brand{position:relative}
+.top .brand::before{
+  content:"";position:absolute;z-index:1;left:-5px;top:-10px;width:39px;height:30px;
+  background:url(/assets/santa-hat.svg) center/contain no-repeat;
+  transform:rotate(-30deg);transform-origin:50% 90%;pointer-events:none;
+}
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+@media (max-width:640px){
+  .top .brand::before{left:-4px;top:-8px;width:29px;height:22px}
+}
+@media print{.xmas-snow{display:none}}
